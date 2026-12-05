@@ -1,26 +1,67 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/Vazirmatn.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
 }
+@theme  {
+    --font-vazir: "Vazirmatn", sans-serif;
+  /*primary color */
+  --color-primary-70 : #454545
+  --color-primary-80 : #262626
+  --color-primary-95 : #141414
+  --color-primary-100 : #000000
+  /* neutral color */
+  --color-neutral-5 : #ffffff
+  --color-neutral-10 : #fcfcfc
+  --color-neutral-15 : #f5f5f5
+  --color-neutral-20 : #f0f0f0
+  --color-neutral-30 : #d9d9d9
+  --color-neutral-40 : #bfbfbf
+  --color-neutral-50 : #8c8c8c
+  --color-neutral-60 : #595959
+  --color-neutral-70 : #454545
+  --color-neutral-80 : #262626
+  --color-neutral-90 : #1f1f1f
+  --color-neutral-95 : #141414
+  --color-neutral-100 : #000000
+  /* green color */
+  --color-green-10 : #e6f5f0
+  --color-green-20 : #c3e6db
+  --color-green-30 : #94d2bf
+  --color-green-60 : #059669
+  --color-green-70 : #048059
+  --color-green-90 : #03563c
+  /* yellow color */
+  --color-yellow-10 : #fdf7e6
+  --color-yellow-20 : #faedc4
+  --color-yellow-30 : #f6de95
+  --color-yellow-50 : #eec134
+  --color-yellow-60 : #eab308
+  --color-yellow-70 : #c79807
+  /* red color */
+  --color-red-10 : #fdecec
+  --color-red-20 : #fbd2d2
+  --color-red-30 : #f8afaf
+  --color-red-60 : #ef4444
+  --color-red-70 : #cb3a3a
+  --color-red-90 : #882727
+  /* blue color */
+  --color-blue-10 : #e7f6fd
+  --color-blue-20 : #c5e9fa
+  --color-blue-30 : #97d8f6
+  --color-blue-60 : #0ea5e9
+  --color-blue-70 : #0c8cc6
+  --color-blue-90 : #085e85
+  /* ////////////////////////////// */
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.sale-swiper-pagination {
+  --swiper-theme-color: #000;
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.swiper-pagination-bullet.swiper-pagination-bullet-active {
+  width: 20px !important;
+  border-radius: 9999px !important;
 }
