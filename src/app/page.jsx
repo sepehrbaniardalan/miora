@@ -31,7 +31,7 @@ export default function page() {
       <div className='mt-7'>
         <MainSwiper />
       </div>
-      
+{/* part */}
       <div>
         <div></div>
         <div></div>
@@ -56,8 +56,9 @@ export default function page() {
 
 
 
-
-      <MainFooter/>
+      <div className='flex justify-center mt-10 mb-10'>
+        <MainFooter />
+      </div>
     </>
   )
 }
