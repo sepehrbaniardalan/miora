@@ -1,60 +1,28 @@
-
-import { useState } from "react";
-
-export default function ProductCard({
-  title = "لباس ورزشی نایکی",
-  image = "pics/prodCardPhoto.png",
-  price = 99500000,
-  oldPrice = 99500000,
-  discount = 15,
-}) {
+'use client'
+import { useState } from 'react';
+import { Heart } from 'lucide-react';
+export default function ProductCard({ image, title, price }) {
   const [liked, setLiked] = useState(false);
   return (
-    <div
-      dir="rtl"
-      className="w-[310px] rounded-[28px] border border-gray-200 bg-white p-2.5 font-sans shadow-sm">
-      <div className="relative aspect-[4/4.6] overflow-hidden rounded-[22px] bg-gray-200">
-        <img
-          src={image}
-          className="h-full w-full object-cover"/>
-          <div className="absolute left-3 top-3 rounded-full bg-red-500 px-3 py-1 text-white">
-            {discount}%
-          </div>
+    <div dir='rtl' className='w-[190px] shrink-0 p-2 rounded-3xl border border-gray-100 bg-white'>
+      <div className='relative rounded-2xl overflow-hidden bg-gray-200'>
+        <img src={image} alt={title} className='w-full h-[200px] object-cover' />
         <button
-          type="button"
-          onClick={() => setLiked((v) => !v)}
-          aria-pressed={liked}   
-          className={`absolute right-3 top-3 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-black ${  liked ? "text-red-500" : "text-black"}`}>
-          <svg
-            viewBox="0 0 24 24"
-            className="h-7 w-7"
-            fill={liked ? "currentColor" : "none"}
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true">
-            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z" />
-          </svg>
+          onClick={() => setLiked(!liked)}
+          className='absolute top-2 right-2 p-2 rounded-full bg-white/80'>
+          <Heart
+            size={22}
+            strokeWidth={1.5}
+            className={liked ? 'text-red-500' : 'text-black'}
+            fill={liked ? 'currentColor' : 'none'}/>
         </button>
       </div>
-      <div className="px-3 pb-3 pt-5">
-        <h3 className="text-right text-xl font-bold text-gray-900">
-          {title}
-        </h3>
-        <div className="mt-8 flex items-end justify-between">
-            <div className="text-base text-gray-400 line-through">
-              {oldPrice.toLocaleString("fa-IR")}
-            </div>:<div />
-          <div className="flex items-end gap-1.5" dir="rtl">
-            <div className="text-2xl font-bold leading-none text-gray-900">
-              {price.toLocaleString("fa-IR")}
-            </div>
-            <div className="text-sm leading-none text-gray-500">
-              تومان
-            </div>
-          </div>
-        </div>
+      <p className='font-vazir text-lg mt-4 px-1'>{title}</p>
+      <div className='flex items-center gap-1 mt-2 mb- px-1 justify-end'>
+        <span className='font-vazir text-l font-bold'>
+          {Number(price).toLocaleString('fa-IR')}
+        </span>
+        <span className='font-vazir text-xs text-gray-400'>تومان</span>
       </div>
     </div>
   );

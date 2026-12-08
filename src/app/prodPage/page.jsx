@@ -1,6 +1,7 @@
 'use client'
 import ProductCard from '@/components/ui/prodCard'
 import { products } from '@/components/dataOfProducts'
+import MainFooter from '@/components/mainFooter'
 export default function prodPage() {
   return (
     <div>
@@ -15,7 +16,9 @@ export default function prodPage() {
         />
       ))}
     </div>
-    
+    <div>
+    <MainFooter/>
+    </div>
     </div>
   )
 }
