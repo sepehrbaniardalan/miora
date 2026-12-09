@@ -73,11 +73,10 @@ export default function Login({
                 role="tab"
                 aria-selected={tab === t.key}
                 onClick={() => setTab(t.key)}
-                className={`border-b pb-1 transition-colors ${
-                  tab === t.key
+                className={`border-b pb-1 transition-colors ${tab === t.key
                     ? 'border-neutral-900 font-medium text-neutral-900'
                     : 'border-transparent text-neutral-500'
-                }`}
+                  }`}
               >
                 {t.label}
               </button>
@@ -146,15 +145,13 @@ export default function Login({
             بازیابی رمز عبور
           </Link>
         </p>
-
-        <button
-          type="submit"
-          className="h-12 w-full rounded-xl bg-black text-xs font-bold text-white"
-        >
-          ورود
-        </button>
-
-        {/* جداکننده */}
+        <Link href='/'>
+          <button
+            type="submit"
+            className="h-12 w-full rounded-xl bg-black text-xs font-bold text-white">
+            ورود
+          </button>
+        </Link>
         <div className="my-5 flex items-center gap-3 text-xs text-neutral-600">
           <span className="h-px flex-1 bg-neutral-200" />
           یا

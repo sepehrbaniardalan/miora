@@ -14,10 +14,10 @@ export default function ProductCard({ image, title, price }) {
             size={22}
             strokeWidth={1.5}
             className={liked ? 'text-red-500' : 'text-black'}
-            fill={liked ? 'currentColor' : 'none'}/>
+            fill={liked ? 'currentColor' : 'none'} />
         </button>
       </div>
-      <p className='font-vazir text-lg mt-4 px-1'>{title}</p>
+      <p className='font-vazir text-lg mt-4 px-1 font-medium'>{title}</p>
       <div className='flex items-center gap-1 mt-2 mb- px-1 justify-end'>
         <span className='font-vazir text-l font-bold'>
           {Number(price).toLocaleString('fa-IR')}
