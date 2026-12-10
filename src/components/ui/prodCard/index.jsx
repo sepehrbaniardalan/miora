@@ -1,29 +1,43 @@
 'use client'
-import { useState } from 'react';
-import { Heart } from 'lucide-react';
-export default function ProductCard({ image, title, price }) {
-  const [liked, setLiked] = useState(false);
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { Heart } from 'lucide-react'
+
+export default function ProductCard({ id, image, title, price }) {
+  const router = useRouter()
+  const [liked, setLiked] = useState(false)
   return (
-    <div dir='rtl' className='w-[190px] shrink-0 p-2 rounded-3xl border border-gray-100 bg-white'>
-      <div className='relative rounded-2xl overflow-hidden bg-gray-200'>
-        <img src={image} alt={title} className='w-full h-[200px] object-cover' />
+    <div
+      dir="rtl"
+      onClick={() => id && router.push(`/products/${id}`)}
+      className="w-[190px] shrink-0 cursor-pointer rounded-3xl border border-gray-100 bg-white p-2"
+    >
+      <div className="relative overflow-hidden rounded-2xl bg-gray-200">
+        <img src={image} alt={title} className="h-[200px] w-full object-cover" />
         <button
-          onClick={() => setLiked(!liked)}
-          className='absolute top-2 right-2 p-2 rounded-full bg-white/80'>
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation()
+            setLiked(!liked)
+          }}
+          aria-label="افزودن به علاقه‌مندی‌ها"
+          className="absolute right-2 top-2 rounded-full bg-white/80 p-2"
+        >
           <Heart
             size={22}
             strokeWidth={1.5}
             className={liked ? 'text-red-500' : 'text-black'}
-            fill={liked ? 'currentColor' : 'none'} />
+            fill={liked ? 'currentColor' : 'none'}
+          />
         </button>
       </div>
-      <p className='font-vazir text-lg mt-4 px-1 font-medium'>{title}</p>
-      <div className='flex items-center gap-1 mt-2 mb- px-1 justify-end'>
-        <span className='font-vazir text-l font-bold'>
+      <p className="mt-4 px-1 font-vazir text-lg font-medium">{title}</p>
+      <div className="mt-2 flex items-center justify-end gap-1 px-1">
+        <span className="font-vazir text-base font-bold">
           {Number(price).toLocaleString('fa-IR')}
         </span>
-        <span className='font-vazir text-xs text-gray-400'>تومان</span>
+        <span className="font-vazir text-xs text-gray-400">تومان</span>
       </div>
     </div>
-  );
+  )
 }

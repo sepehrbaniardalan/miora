@@ -18,15 +18,25 @@ const searchVariants = cva(
 export default function SearchBar({
     variant,
     placeholder = "جستجو",
+    value,
+    onChange,
     className,
+    ...props
 }) {
     return (
         <div
             className={cn(searchVariants({ variant, className }))}
             dir="rtl">
             <div className="flex items-center gap-2 w-full">
-                <Search  />
-                <span>{placeholder}</span>
+                <Search />
+                <input
+                    type="search"
+                    value={value}
+                    onChange={onChange}
+                    placeholder={placeholder}
+                    className="font-vazir min-w-0 flex-1 bg-transparent text-right text-sm text-gray-700 outline-none placeholder:text-gray-400 [&::-webkit-search-cancel-button]:hidden"
+                    {...props}
+                />
             </div>
             <Mic />
         </div>

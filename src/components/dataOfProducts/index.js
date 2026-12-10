@@ -19,3 +19,51 @@ export const products = [
   { id: 18, title: "کلاه طبیعت", price: 450000, image: "/prodPhoto/mi18.png" },
   { id: 19, title: "تیشرت طرح دار", price: 450000, image: "/prodPhoto/mi19.png" },
 ];
+const defaults = {
+  discount: 20,
+  rating: 4.0,
+  reviewsCount: 20,
+  description:
+    'دست‌بافت و سبک، با طراحی نوری شیک و یقه هالتر! این تاپ خنک و جذاب، انتخابی عالی برای تعطیلات ساحلی و استایل‌های تابستانی است. بندهای قابل تنظیم بهت اجازه می‌دن فیت دلخواهت رو داشته باشی.',
+  sizes: [
+    { label: 'XS', available: true },
+    { label: 'S', available: true },
+    { label: 'M', available: true },
+    { label: 'L', available: false },
+    { label: 'XL', available: false },
+  ],
+  colors: [
+    { name: 'مشکی', hex: '#1f1f1f' },
+    { name: 'قرمز', hex: '#e5484d' },
+    { name: 'آبی', hex: '#3b82f6' },
+    { name: 'سبز', hex: '#16a34a' },
+    { name: 'زرد', hex: '#facc15' },
+    { name: 'سفید', hex: '#f3f4f6' },
+  ],
+  ratingBars: [90, 6, 2, 1, 1],
+  reviews: [
+    {
+      id: 1,
+      name: 'علی رضایی',
+      date: '۲ روز پیش',
+      rating: 5,
+      text: 'واقعاً از خریدم راضیم! جنسش خیلی خوبه و باکیفیته، دوخت و رنگش هم عالیه.',
+    },
+    {
+      id: 2,
+      name: 'سارا احمدی',
+      date: '۳ روز پیش',
+      rating: 5,
+      text: 'عالی بود، اندازه‌اش دقیق بود و ارسال هم سریع انجام شد.',
+    },
+    {
+      id: 3,
+      name: 'نگار محمدی',
+      date: '۱ هفته پیش',
+      rating: 4,
+      text: 'خوب بود، فقط رنگش توی عکس کمی روشن‌تر بود.',
+    },
+  ],
+}
+const overrides = {}
+export const getProductExtras = (id) => ({ ...defaults, ...(overrides[id] ?? {}) })

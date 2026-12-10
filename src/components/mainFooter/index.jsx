@@ -10,8 +10,10 @@ export default function MainFooter() {
         <p className="text-gray-200 text-xs">پروفایل</p>
       </div>
       <div className="flex flex-col items-center justify-center gap-1 w-1/5">
+      <Link href="/search">
         <Search size={22} strokeWidth={2} color="white" />
         <p className="text-gray-200 text-xs">جستجو</p>
+        </Link>
       </div>
       <div className="flex flex-col items-center justify-center gap-1 w-1/5">
       <Link href='/categories'>
@@ -20,7 +22,7 @@ export default function MainFooter() {
         </Link>
       </div>
       <div className="flex flex-col items-center justify-center gap-1 w-1/5">
-        <Link href="/prodPage">
+        <Link href="/products">
           <Jacket size={22} strokeWidth={2} color="white" />
           <p className="text-gray-200 text-xs">محصولات</p>
         </Link>
