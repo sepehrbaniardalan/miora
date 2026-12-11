@@ -61,21 +61,21 @@ export default function page() {
       <div className='mt-15'>
         <TitleProd leftT="محصولات جدید" />
         <div className='flex justify-center gap-5 my-4'>
-          <Link href="/products/1"><ProductCard image='/prodPhoto/mi1.png' title='تیشرت آرمان' price='2500000' /></Link>
-          <Link href="/products/2"><ProductCard image='/prodPhoto/mi5.png' title='پیراهن بهارین' price='2450000' /></Link>
+          <Link href="/products/1"><ProductCard id={1} image='/prodPhoto/mi1.png' title='تیشرت آرمان' price='2500000' /></Link>
+          <Link href="/products/2"><ProductCard id={5} image='/prodPhoto/mi5.png' title='پیراهن بهارین' price='2450000' /></Link>
         </div>
         <TitleProd leftT="پرفروش های فصل" />
         <div className='flex justify-center gap-5 my-4'>
-          <Link href="/products/3"><ProductCard image='/prodPhoto/mi6.png' title='کلاه تابستانه سپهر' price='2350000' /></Link>
-          <Link href="/products/4"><ProductCard image='/prodPhoto/mi7.png' title='پیراهن نیلوفر' price='650000' /></Link>
+          <Link href="/products/3"><ProductCard id={6} image='/prodPhoto/mi6.png' title='کلاه تابستانه سپهر' price='2350000' /></Link>
+          <Link href="/products/4"><ProductCard id={7} image='/prodPhoto/mi7.png' title='پیراهن نیلوفر' price='650000' /></Link>
         </div>
         <div className='my-7'>
           <AiBanner />
         </div>
         <TitleProd leftT="محصولات تخفیف دار" />
         <div className='flex justify-center gap-5 my-4 pb-25'>
-          <Link href="/products/5"><ProductCard image='/prodPhoto/mi2.png' title='وست جین وست' price='4350000' /></Link>
-          <Link href="/products/6"><ProductCard image='/prodPhoto/mi3.png' title='شلوار ورزشی اسلش' price='7600000' /></Link>
+          <Link href="/products/5"><ProductCard id={2} image='/prodPhoto/mi2.png' title='وست جین وست' price='4350000' /></Link>
+          <Link href="/products/6"><ProductCard  id={3}image='/prodPhoto/mi3.png' title='شلوار ورزشی اسلش' price='7600000' /></Link>
         </div>
       </div>
       <div className='flex justify-center mt-10 mb-1 z-20 fixed bottom-0 w-[430px] left-1/2 -translate-x-1/2'>

@@ -1,26 +1,25 @@
 'use client'
-import { useState } from 'react'
+import { useContext } from 'react'
 import { useRouter } from 'next/navigation'
 import { Heart } from 'lucide-react'
-
+import { Favorites } from '@/context/favorites';
 export default function ProductCard({ id, image, title, price }) {
   const router = useRouter()
-  const [liked, setLiked] = useState(false)
+  const { addfavorite, isFavorite } = useContext(Favorites)
+  const product = { id, image, title, price }
+  const liked = isFavorite(id)
+  console.log('Product ID:', id)
   return (
-    <div
-      dir="rtl"
-      onClick={() => id && router.push(`/products/${id}`)}
-      className="w-[190px] shrink-0 cursor-pointer rounded-3xl border border-gray-100 bg-white p-2"
-    >
+    <div dir="rtl" onClick={() => id && router.push(`/products/${id}`)} className="w-[190px] shrink-0 cursor-pointer rounded-3xl border border-gray-100 bg-white p-2"  >
       <div className="relative overflow-hidden rounded-2xl bg-gray-200">
         <img src={image} alt={title} className="h-[200px] w-full object-cover" />
         <button
           type="button"
           onClick={(e) => {
+            e.preventDefault()
             e.stopPropagation()
-            setLiked(!liked)
+            addfavorite(product)
           }}
-          aria-label="افزودن به علاقه‌مندی‌ها"
           className="absolute right-2 top-2 rounded-full bg-white/80 p-2"
         >
           <Heart

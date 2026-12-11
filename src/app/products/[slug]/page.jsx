@@ -94,7 +94,6 @@ export default function ProductDetailPage() {
           </div>
         </div>
 
-        {/* نقطه‌های اسلایدر */}
         <div className="absolute bottom-10 left-1/2 z-10 flex -translate-x-1/2 gap-2 rounded-full bg-black/40 px-3 py-2">
           {images.map((_, i) => (
             <span
@@ -104,8 +103,6 @@ export default function ProductDetailPage() {
           ))}
         </div>
       </div>
-
-      {/* کارت سفید پایین */}
       <div className="relative -mt-6 rounded-t-3xl bg-white px-5 pb-32 pt-6">
         <h1 className="text-lg font-bold">{product.title}</h1>
 

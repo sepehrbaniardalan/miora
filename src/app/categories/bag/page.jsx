@@ -27,6 +27,7 @@ export default function Categories({ }) {
                     {products.filter((product) => [1,5,9,10 ].includes(product.id)).map((product) => (
                         <ProductCard
                             key={product.id}
+                            id={product.id} 
                             image={product.image}
                             title={product.title}
                             price={product.price}

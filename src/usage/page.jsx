@@ -10,7 +10,6 @@ import Toggle from '../components/ui/toggle'
 export default function Usage() {
   return (
     <div>
-      <ProductCard></ProductCard>
       <SearchBar variant="light" />
       <SearchBar variant="dark" />
       <br />
